@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A Rose for Saloni</title>
+<meta name="claude:search" content="An animated rose made entirely of tiny text that says I love you Saloni in 143 languages. It starts as a glowing bud with sparkles, blooms, then the camera zooms in so the words on the petals become readable. Similar to the viral coded rose reel.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#1d0c33;--bg2:#06020e;--ink:#ffd9ea;--soft:#c9a3b9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg1:#1d0c33;--bg2:#06020e;--ink:#ffd9ea;--soft:#c9a3b9}}
+:root[data-theme="dark"]{--bg1:#1d0c33;--bg2:#06020e;--ink:#ffd9ea;--soft:#c9a3b9}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at 50% 40%,var(--bg1),var(--bg2) 72%);color:var(--ink);overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.cap{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 4%);text-align:center;padding:0 28px;pointer-events:none;animation:fade 1.6s ease 9s forwards}
+.pov{display:block;font:500 12px/1 system-ui,sans-serif;letter-spacing:.3em;color:var(--soft);margin-bottom:8px}
+.cap p{margin:0 auto;max-width:18em;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(17px,4.6vw,24px);line-height:1.25}
+.cap em{font-size:1.35em;color:#ffc2dc}
+@keyframes fade{to{opacity:0}}
+@media (prefers-reduced-motion: reduce){.cap{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="A rose made of the words I love you in 143 languages"></canvas>
+<div class="cap"><span class="pov">POV</span><p>I coded you a rose that says <em>“I love you”</em> in 143 languages, Saloni.</p></div>
+<script>
+(function(){
+var cv=document.getElementById('c'),ctx=cv.getContext('2d');
+var W,H,S,dpr=Math.min(window.devicePixelRatio||1,1.5);
+function resize(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;S=Math.min(W*0.46,H*0.19);}
+resize();addEventListener('resize',resize);
+var R=Math.random,TAU=Math.PI*2;
+function mix(a,b,t){return a+(b-a)*t;}
+function cl(v){return v>255?255:v;}
+function sm(x){x=x<0?0:x>1?1:x;return x*x*(3-2*x);}
+var L="I love you|English;मुझे तुमसे प्यार है|Hindi;مجھے تم سے محبت ہے|Urdu;Te quiero|Spanish;Je t’aime|French;Ich liebe dich|German;Ti amo|Italian;Eu te amo|Portuguese;愛してる|Japanese;사랑해|Korean;我爱你|Mandarin;أحبك|Arabic;Я тебя люблю|Russian;Seni seviyorum|Turkish;আমি তোমাকে ভালোবাসি|Bengali;ਮੈਨੂੰ ਤੇਰੇ ਨਾਲ ਪਿਆਰ ਹੈ|Punjabi;நான் உன்னை காதலிக்கிறேன்|Tamil;Σ’ αγαπώ|Greek;Nakupenda|Swahili;Ik hou van je|Dutch;ฉันรักเธอ|Thai;Tôi yêu bạn|Vietnamese;Jag älskar dig|Swedish;Kocham cię|Polish;دوستت دارم|Persian;म तिमीलाई माया गर्छु|Nepali;Jeg elsker deg|Norwegian;Jeg elsker dig|Danish;Minä rakastan sinua|Finnish;Szeretlek|Hungarian;Miluji tě|Czech;Ľúbim ťa|Slovak;Te iubesc|Romanian;Обичам те|Bulgarian;Волим те|Serbian;Volim te|Croatian;Ljubim te|Slovenian;Я тебе кохаю|Ukrainian;Я цябе кахаю|Belarusian;Aš tave myliu|Lithuanian;Es tevi mīlu|Latvian;Ma armastan sind|Estonian;Ég elska þig|Icelandic;Tá grá agam duit|Irish;Rwy’n dy garu di|Welsh;Tha gaol agam ort|Scottish Gaelic;T’estimo|Catalan;Quérote|Galician;Maite zaitut|Basque;Të dua|Albanian;Те сакам|Macedonian;Volim te|Bosnian;Inħobbok|Maltese;Ech hunn dech gär|Luxembourgish;Ik hâld fan dy|Frisian;Mi amas vin|Esperanto;Te amo|Latin;ខ្ញុំស្រលាញ់អ្នក|Khmer;ຂ້ອຍຮັກເຈົ້າ|Lao;မင်းကို ချစ်တယ်|Burmese;Aku cinta kamu|Indonesian;Saya cintakan awak|Malay;Mahal kita|Filipino;Gihigugma tika|Cebuano;Ay-ayatenka|Ilocano;Би чамд хайртай|Mongolian;Мен сені сүйемін|Kazakh;Мен сени сүйөм|Kyrgyz;Men seni sevaman|Uzbek;Ман туро дӯст медорам|Tajik;Men seni söýýärin|Turkmen;Mən səni sevirəm|Azerbaijani;მიყვარხარ|Georgian;Ես քեզ սիրում եմ|Armenian;אני אוהב אותך|Hebrew;Ez te hez dikim|Kurdish Kurmanji;زه تا سره مینه کوم|Pashto;මම ඔයාට ආදරෙයි|Sinhala;నేను నిన్ను ప్రేమిస్తున్నాను|Telugu;ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ|Kannada;ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു|Malayalam;હું તને પ્રેમ કરું છું|Gujarati;माझे तुझ्यावर प्रेम आहे|Marathi;ମୁଁ ତୁମକୁ ଭଲ ପାଏ|Odia;মই তোমাক ভাল পাওঁ|Assamese;مان توکي پيار ڪريان ٿو|Sindhi;हम तोहसे प्यार करेनी|Bhojpuri;我愛你|Cantonese;Góa ài lí|Hokkien;Aku tresna sampeyan|Javanese;Abdi bogoh ka anjeun|Sundanese;Kei te aroha ahau ki a koe|Māori;Aloha au iā ʻoe|Hawaiian;Ou te alofa ia te oe|Samoan;ʻOfa atu|Tongan;Au domoni iko|Fijian;Ua here vau ia oe|Tahitian;Tiako ianao|Malagasy;Ek is lief vir jou|Afrikaans;Ngiyakuthanda|Zulu;Ndiyakuthanda|Xhosa;Ndinokuda|Shona;Kea u rata|Sesotho;Ke a go rata|Tswana;Mo nifẹ rẹ|Yoruba;Ahụrụ m gị n’anya|Igbo;Ina son ki|Hausa;እወድሻለሁ|Amharic;Waan ku jeclahay|Somali;Ndagukunda|Kinyarwanda;Nkwagala|Luganda;Dama la bëgg|Wolof;Me dɔ wo|Twi;Nalingi yo|Lingala;Ndimakukonda|Chichewa;Sin jaaladha|Oromo;Mwen renmen ou|Haitian Creole;Munayki|Quechua;Rohayhu|Guaraní;Ayóó ánííníshní|Navajo;איך האב דיך ליב|Yiddish;A luve ye|Scots;अहं त्वां प्रेम करोमि|Sanskrit;مەن سېنى ياخشى كۆرىمەن|Uyghur;Мин сине яратам|Tatar;خۆشم دەوێیت|Kurdish Sorani;My a’th kar|Cornish;Ta graih aym ort|Manx;Da garout a ran|Breton;T’aimi|Occitan;Ti tengu caru|Corsican;Jau t’am|Romansh;Eg elski teg|Faroese;Mun liikon dutnje|North Sámi;Asavakkit|Greenlandic;Ti vogghiu beni|Sicilian;Mi laikim yu|Tok Pisin;Mi stima bo|Papiamento;Mi love yuh|Jamaican Patois;I dey love you|Nigerian Pidgin;Kuv hlub koj|Hmong;Hu guaiya hao|Chamorro;Hau hadomi o|Tetum".split(';').map(function(x){return x.split('|');});
+var FONT='600 40px system-ui,"Noto Sans",sans-serif';
+var TS=L.map(function(x){
+  var t=x[0]+' Saloni',c=document.createElement('canvas'),g=c.getContext('2d');g.font=FONT;
+  c.width=Math.ceil(g.measureText(t).width)+8;c.height=52;g=c.getContext('2d');g.font=FONT;g.textBaseline='middle';g.fillStyle='#ffeaf4';g.fillText(t,4,28);return c;
+});
+var SP={};
+function spr(r,g,b){
+  r=(r/10|0)*10;g=(g/10|0)*10;b=(b/10|0)*10;var k=r+','+g+','+b;if(SP[k])return SP[k];
+  var c=document.createElement('canvas');c.width=c.height=24;var x=c.getContext('2d'),gr=x.createRadialGradient(12,12,0,12,12,12),q='rgba('+r+','+g+','+b+',';
+  gr.addColorStop(0,q+'1)');gr.addColorStop(0.6,q+'0.85)');gr.addColorStop(1,q+'0)');x.fillStyle=gr;x.fillRect(0,0,24,24);return SP[k]=c;
+}
+var WHITE=spr(255,230,242);
+// ---- petals ----
+var N=30,ROWS=14,VS=8,K=0.86,petals=[];
+for(var pi=0;pi<N;pi++){
+  var s=pi/N,ph=pi*2.39996,P={s:s,c:Math.cos(ph),sn:Math.sin(ph),wd:0.2+0.3*s,Lp:0.5+0.45*s,rb0:0.05+0.4*s,by:0.5*(1-s)-0.03,th0f:0.06+Math.pow(s,0.85),th0b:0.04+0.3*s,rgb:[],phr:[],rim:[],key:0};
+  for(var r=0;r<ROWS;r++){
+    var sh=0.7+0.4*(r/ROWS)+(r%2?0.07:-0.03);
+    P.rgb.push([mix(225,168,s)*sh,mix(105,22,s)*sh,mix(112,80,s)*sh]);
+    var uc=(r+0.5)/ROWS,we=P.wd*(0.3+0.7*Math.sin(Math.PI*Math.min(1,uc*0.9+0.1))),hf=0.32+0.3*s,hw=P.Lp*hf/ROWS,cur=-0.88+R()*0.15;
+    for(var tries=0;tries<10;tries++){
+      var sp=TS[R()*TS.length|0],span=hw*sp.width/52/we;
+      if(cur+span>1.0)continue;
+      P.phr.push({sp:sp,ub:uc-hf/ROWS/2,ut:uc+hf/ROWS/2,va:cur,vb:cur+span,a:0.65+R()*0.35});
+      cur+=span+0.06+R()*0.08;
+    }
+  }
+  for(var j=0;j<35;j++){var rimTop=R()<0.5;P.rim.push({u:rimTop?1:R(),v:rimTop?R()*2-1:(R()<0.5?-1:1),s:1+R()*1.2,p:R()*TAU});}
+  petals.push(P);
+}
+var GX,GY,GZ;
+function pt(P,u,v,bl){
+  u=u*(1-0.3*v*v);
+  var th=mix(P.th0b,P.th0f,bl)+0.38*u*u*bl,rb=P.rb0*(0.55+0.45*bl),u3=u*u*u*bl*(0.3+0.7*P.s);
+  var out=rb+P.Lp*u*Math.sin(th)-v*v*0.08*u*bl+0.03*u3*Math.sin(v*5+P.s*7);
+  var up=P.by+P.Lp*u*Math.cos(th)+0.045*u3*Math.sin(v*4+P.s*13);
+  var tg=v*P.wd*(0.3+0.7*Math.sin(Math.PI*Math.min(1,u*0.9+0.1)))*(0.8+0.2*bl);
+  GX=(out*P.c-tg*P.sn)*K;GY=up*K;GZ=(out*P.sn+tg*P.c)*K;
+}
+// ---- stem, leaves, sparkles ----
+function stemX(ty){return 0.14*Math.sin(ty*3.2);}
+var green=[];
+for(var i=0;i<900;i++){var ty=R();green.push({x:stemX(ty)+(R()-0.5)*0.045,y:-0.02-ty*1.7,z:(R()-0.5)*0.045,i:spr(30+R()*40,150+R()*70,90+R()*60),s:1.4+R()*0.9});}
+[[0.4,1],[0.68,-1]].forEach(function(Lf){
+  var bx=stemX(Lf[0]),bY=-0.02-Lf[0]*1.7,dir=Lf[1];
+  for(var j=0;j<600;j++){
+    var u=R(),v=R()*2-1,w=0.2*Math.sin(Math.PI*u)*v,vn=Math.pow(1-Math.abs(v),6);
+    green.push({x:bx+dir*u*0.85,y:bY+0.35*u+w*0.45+0.1*u*u,z:w*0.8,i:spr(cl(mix(30,110,vn)),cl(mix(150,235,vn)),cl(mix(95,160,vn))),s:1.3+R()*0.9});
+  }
+});
+var O=[];for(i=0;i<300;i++){O.push({a:R()*TAU,h:(R()-0.5)*2.2,r:1.5+R()*0.8,sp:0.4+R()*0.5,s:2+R()*3,p:R()*TAU});}
+var ST=[];for(i=0;i<110;i++){ST.push({x:R(),y:R(),s:0.6+R()*1.6,p:R()*TAU,f:0.6+R()*1.8});}
+// ---- camera ----
+var CK=[0,4,9,20,25,30],CZ=[1,1.5,3,3.4,1.8,1],CT=[0.3,0.9,1.15,1.0,0.7,0.3],CY=[0.47,0.5,0.52,0.52,0.5,0.47],CF=[0,0.3,1,1,0.3,0];
+function kf(A,c){for(var i=0;i<CK.length-1;i++){if(c<=CK[i+1])return mix(A[i],A[i+1],sm((c-CK[i])/(CK[i+1]-CK[i])));}return A[A.length-1];}
+var RX,RY,RZ,ca,sa,ct,st,X,Y,F,ZZ=1,cx,cy,tx=0,ty=0,tz=0;
+function pr(x,y,z){x-=tx;y-=ty;z-=tz;var x1=x*ca+z*sa,z1=-x*sa+z*ca,y2=y*ct-z1*st,z2=y*st+z1*ct;F=1/(1-z2*0.12);var k=S*ZZ*F;X=cx+x1*k;Y=cy-y2*k;RX=x1;RY=y2;RZ=z2;return z2;}
+var t0=performance.now(),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.__seek=function(t){t0=performance.now()-t*1000;};
+var gx=[],gy=[],g3x=[],g3y=[],g3z=[],NV=VS+1;
+function frame(now){
+  var time=still?12:(now-t0)/1000,bl=sm(time/7),c=time>7?(time-7)%30:0,fo=kf(CF,c);
+  ZZ=kf(CZ,c);var tilt=time>7?kf(CT,c):0.15+0.15*bl;
+  cx=W/2;cy=H*(time>7?kf(CY,c):0.47);
+  tx=0.5*fo*Math.cos(time*0.15);tz=0.5*fo*Math.sin(time*0.15);ty=0.25*fo;
+  var ang=time*0.35,fadeIn=Math.min(1,time/1.2),U=S/110;
+  ca=Math.cos(ang);sa=Math.sin(ang);ct=Math.cos(tilt);st=Math.sin(tilt);
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  ctx.globalCompositeOperation='lighter';
+  for(var i=0;i<ST.length;i++){var q=ST[i];ctx.globalAlpha=0.35+0.35*Math.sin(time*q.f+q.p);ctx.fillStyle='#fff';ctx.fillRect(q.x*W,q.y*H,q.s,q.s);}
+  for(i=0;i<14;i++){var sx=(ST[i].x)*W,sy=ST[i].y*H,sa2=0.2+0.8*Math.abs(Math.sin(time*0.9+ST[i].p)),sl=4+6*sa2;
+    ctx.globalAlpha=sa2*0.8;ctx.fillStyle='#ffe9b8';ctx.beginPath();ctx.moveTo(sx,sy-sl);ctx.quadraticCurveTo(sx,sy,sx+sl,sy);ctx.quadraticCurveTo(sx,sy,sx,sy+sl);ctx.quadraticCurveTo(sx,sy,sx-sl,sy);ctx.quadraticCurveTo(sx,sy,sx,sy-sl);ctx.fill();}
+  var hr=S*2.3,hg=ctx.createRadialGradient(cx,H*0.47,0,cx,H*0.47,hr);
+  hg.addColorStop(0,'rgba(255,80,160,'+((0.2+0.06*Math.sin(time*1.6))*(1-0.7*fo))+')');hg.addColorStop(1,'rgba(255,80,160,0)');
+  ctx.globalAlpha=1;ctx.fillStyle=hg;ctx.fillRect(cx-hr,H*0.47-hr,hr*2,hr*2);
+  ctx.globalCompositeOperation='source-over';
+  // stem + leaves
+  ctx.globalAlpha=0.95*fadeIn;var gz=Math.min(ZZ,2);
+  for(i=0;i<green.length;i++){var p=green[i];pr(p.x,p.y,p.z);var sz=p.s*F*U*2.2*gz;ctx.drawImage(p.i,X-sz/2,Y-sz/2,sz,sz);}
+  // petals back to front
+  for(i=0;i<petals.length;i++){var P=petals[i];P.bl=Math.max(0,Math.min(1,bl*1.6-(1-P.s)*0.6));pt(P,0.5,0,P.bl);P.key=pr(GX,GY,GZ);}
+  var ord=petals.slice().sort(function(a,b){return a.key-b.key;});
+  for(var oi=0;oi<ord.length;oi++){
+    P=ord[oi];var b=P.bl,k,r;
+    for(r=0;r<=ROWS;r++)for(k=0;k<NV;k++){pt(P,r/ROWS,-1+2*k/VS,b);pr(GX,GY,GZ);gx[r*NV+k]=X;gy[r*NV+k]=Y;g3x[r*NV+k]=RX;g3y[r*NV+k]=RY;g3z[r*NV+k]=RZ;}
+    ctx.globalAlpha=fadeIn;
+    for(r=0;r<ROWS;r++){
+      ctx.beginPath();ctx.moveTo(gx[r*NV],gy[r*NV]);
+      for(k=1;k<NV;k++)ctx.lineTo(gx[r*NV+k],gy[r*NV+k]);
+      for(k=VS;k>=0;k--)ctx.lineTo(gx[(r+1)*NV+k],gy[(r+1)*NV+k]);
+      ctx.closePath();
+      var k0=r*NV,k1=k0+NV,vm=VS>>1,dvx=g3x[k0+VS]-g3x[k0],dvy=g3y[k0+VS]-g3y[k0],dvz=g3z[k0+VS]-g3z[k0],dx=g3x[k1+vm]-g3x[k0+vm],dy=g3y[k1+vm]-g3y[k0+vm],dz=g3z[k1+vm]-g3z[k0+vm];
+      var nx=dy*dvz-dz*dvy,ny=dz*dvx-dx*dvz,nz=dx*dvy-dy*dvx,nl=Math.sqrt(nx*nx+ny*ny+nz*nz)||1;
+      var dd=Math.abs((-0.35*nx+0.6*ny+0.72*nz)/nl),fl=0.45+0.85*dd,cc2=P.rgb[r];
+      ctx.fillStyle='rgb('+(cl(cc2[0]*fl)|0)+','+(cl(cc2[1]*fl)|0)+','+(cl(cc2[2]*fl)|0)+')';ctx.fill();
+    }
+    ctx.beginPath();ctx.moveTo(gx[0],gy[0]);
+    for(r=1;r<=ROWS;r++)ctx.lineTo(gx[r*NV],gy[r*NV]);
+    for(k=1;k<NV;k++)ctx.lineTo(gx[ROWS*NV+k],gy[ROWS*NV+k]);
+    for(r=ROWS-1;r>=0;r--)ctx.lineTo(gx[r*NV+VS],gy[r*NV+VS]);
+    ctx.strokeStyle='rgba(255,190,222,0.75)';ctx.lineWidth=1.1;ctx.stroke();
+    // text on petal
+    for(var ti=0;ti<P.phr.length;ti++){
+      var T=P.phr[ti],Ax,Ay,Bx,By,Cx,Cy;
+      pt(P,T.ub,T.va,b);pr(GX,GY,GZ);Ax=X;Ay=Y;
+      pt(P,T.ub,T.vb,b);pr(GX,GY,GZ);Bx=X;By=Y;
+      pt(P,T.ut,T.va,b);pr(GX,GY,GZ);Cx=X;Cy=Y;
+      var w=T.sp.width,a=(Bx-Ax)/w,bb=(By-Ay)/w,cc=(Ax-Cx)/52,d=(Ay-Cy)/52;
+      if(a*d-bb*cc<=0||Math.abs(cc)+Math.abs(d)<0.07)continue;
+      ctx.setTransform(dpr*a,dpr*bb,dpr*cc,dpr*d,dpr*Cx,dpr*Cy);ctx.globalAlpha=T.a*fadeIn;ctx.drawImage(T.sp,0,0);
+    }
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  // rim glitter + sparkles
+  ctx.globalCompositeOperation='lighter';
+  for(oi=0;oi<ord.length;oi++){P=ord[oi];for(var ri=0;ri<P.rim.length;ri++){
+    var m=P.rim[ri];pt(P,m.u,m.v,P.bl);pr(GX,GY,GZ);var z2=m.s*F*U*1.8*Math.min(ZZ,1.2);
+    ctx.globalAlpha=(0.35+0.5*Math.abs(Math.sin(time*2+m.p)))*fadeIn;ctx.drawImage(WHITE,X-z2/2,Y-z2/2,z2,z2);
+  }}
+  var of=(1-sm((ZZ-1.5)/1))*sm((time-1)/2);
+  if(of>0.01)for(i=0;i<O.length;i++){
+    var o=O[i],aa=o.a+time*o.sp,ox=Math.cos(aa)*o.r,oz=Math.sin(aa)*o.r*0.6,oy=o.h*0.8-0.1+0.15*Math.sin(time+o.p);
+    var y3=oy*ct-oz*st,z3=oy*st+oz*ct,f2=1/(1-z3*0.12),s2=o.s*f2*U;
+    ctx.globalAlpha=(0.2+0.5*Math.abs(Math.sin(time*1.5+o.p)))*of;ctx.drawImage(WHITE,W/2+ox*S*f2-s2/2,H*0.47-y3*S*f2-s2/2,s2,s2);
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
